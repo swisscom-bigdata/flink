@@ -163,6 +163,11 @@ class WatermarkGeneratorFunctionContext(
     super.addReusableConverter(dataType, "this.getClass().getClassLoader()")
   }
 
+  // A watermark generator pushed into a source is not an operator and thus has no runtime context.
+  override def functionContextCode(): String =
+    s"new ${classOf[FunctionContext].getCanonicalName}(" +
+      "null, this.getClass().getClassLoader(), openContext)"
+
   // The generated watermark generator is opened by the source without a runtime context.
   override def supportsUdfMetrics: Boolean = false
 }

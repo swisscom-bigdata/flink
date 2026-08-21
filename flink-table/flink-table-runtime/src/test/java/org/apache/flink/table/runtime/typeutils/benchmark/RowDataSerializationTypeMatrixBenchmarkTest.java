@@ -58,6 +58,9 @@ class RowDataSerializationTypeMatrixBenchmarkTest {
         NOT_COVERED.put(
                 LogicalTypeRoot.STRUCTURED_TYPE,
                 "serialized internally by RowDataSerializer like ROW");
+        NOT_COVERED.put(
+                LogicalTypeRoot.FUNCTION,
+                "a helper type of lambda arguments that is never serialized");
         for (LogicalTypeRoot root :
                 EnumSet.of(
                         LogicalTypeRoot.TIMESTAMP_WITH_TIME_ZONE,

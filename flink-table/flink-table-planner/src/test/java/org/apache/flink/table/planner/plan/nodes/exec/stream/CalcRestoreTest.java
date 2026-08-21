@@ -47,6 +47,11 @@ public class CalcRestoreTest extends RestoreTestBase {
                 CalcTestPrograms.COALESCE,
                 CalcTestPrograms.CALC_VARIANT,
                 CalcTestPrograms.CALC_ITEM_V1,
-                CalcTestPrograms.CALC_ELEMENT_V1);
+                CalcTestPrograms.CALC_ELEMENT_V1,
+                CalcTestPrograms.CALC_ARRAY_TRANSFORM,
+                CalcTestPrograms.CALC_ARRAY_FILTER,
+                CalcTestPrograms.CALC_ARRAY_REDUCE,
+                CalcTestPrograms.CALC_ARRAY_ZIP_WITH,
+                CalcTestPrograms.CALC_ARRAY_TRANSFORM_CAPTURE);
     }
 }

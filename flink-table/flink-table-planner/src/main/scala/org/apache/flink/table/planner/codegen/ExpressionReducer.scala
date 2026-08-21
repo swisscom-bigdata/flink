@@ -334,6 +334,12 @@ class ConstantCodeGeneratorContext(tableConfig: ReadableConfig, classLoader: Cla
     super.addReusableConverter(dataType, "this.getClass().getClassLoader()")
   }
 
+  // The generated function runs in the planner (expression reduction, partition pruning) and thus
+  // has no runtime context.
+  override def functionContextCode(): String =
+    s"new ${classOf[FunctionContext].getCanonicalName}(" +
+      "null, this.getClass().getClassLoader(), openContext)"
+
   // The generated code is evaluated while planning, without a runtime context and outside a job.
   override def supportsUdfMetrics: Boolean = false
 }
